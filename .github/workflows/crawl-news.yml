@@ -1,0 +1,47 @@
+name: Cào tin tức CCE
+
+on:
+  schedule:
+    - cron: "0 17 * * *" # 17:00 UTC = 00:00 giờ Việt Nam
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Quét toàn bộ trang danh sách (không dừng sớm)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: crawl-news
+  cancel-in-progress: false
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Cào tin
+        run: python scripts/crawl_cce_news.py ${{ inputs.full && '--full' || '' }}
+
+      - name: Commit nếu có thay đổi
+        run: |
+          git add news/
+          if git diff --cached --quiet; then
+            echo "Không có tin mới – không commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "data: cập nhật tin tức $(TZ=Asia/Ho_Chi_Minh date +'%Y-%m-%d %H:%M')"
+          git push

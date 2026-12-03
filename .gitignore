@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+*.tmp
+news/cce_news.csv
+.venv/
