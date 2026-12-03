@@ -1,8 +1,9 @@
 name: Cào tin tức CCE
 
+# Không đặt lịch: cce.udn.vn chặn IP máy chủ GitHub (request bị treo tới timeout).
+# Lịch hằng đêm chạy trên máy có IP Việt Nam – xem scripts/install_task.ps1.
+# Giữ lại để chạy tay khi cần thử (vd site bỏ chặn).
 on:
-  schedule:
-    - cron: "0 17 * * *" # 17:00 UTC = 00:00 giờ Việt Nam
   workflow_dispatch:
     inputs:
       full:

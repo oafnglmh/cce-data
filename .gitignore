@@ -3,3 +3,4 @@ __pycache__/
 *.tmp
 news/cce_news.csv
 .venv/
+logs/
